@@ -1,0 +1,43 @@
+<div class="device-list-container">
+  <h1>Gerenciamento de Dispositivos</h1>
+  <p>Gerencie e acompanhe seus dispositivos móveis</p>
+  <div class="filters">
+    <div class="filter-group">
+      <label>Filtros</label>
+      <input type="text" placeholder="Buscar dispositivos..." [(ngModel)]="search" (input)="applyFilters()" />
+      <select [(ngModel)]="locationFilter" (change)="applyFilters()">
+        <option>Todas as Localizações</option>
+        <option *ngFor="let d of devices" [value]="d.location">{{d.location}}</option>
+      </select>
+      <select [(ngModel)]="deviceTypeFilter" (change)="applyFilters()">
+        <option>Todos os Dispositivos</option>
+        <option *ngFor="let d of devices" [value]="d.name">{{d.name}}</option>
+      </select>
+        <select [(ngModel)]="statusFilter" (change)="applyFilters()">
+          <option value="">Todos os Status</option>
+          <option value="true">Em uso</option>
+          <option value="false">Disponível</option>
+        </select>
+        <label>Período da compra:</label>
+        <input type="date" [(ngModel)]="purchaseStart" (change)="applyFilters()" />
+        <input type="date" [(ngModel)]="purchaseEnd" (change)="applyFilters()" />
+    </div>
+  <button class="add-device" (click)="onAddDevice()">+ Adicionar Dispositivo</button>
+  </div>
+  <div class="device-cards">
+    <div class="device-card" *ngFor="let device of pagedDevices">
+      <div class="device-header">
+        <span class="device-icon">📱</span>
+        <span class="device-name">{{device.name}}</span>
+  <span class="device-status" [ngClass]="{'in-use': device.in_use, 'available': !device.in_use}">{{device.in_use ? 'Em uso' : 'Disponível'}}</span>
+      </div>
+      <div class="device-location">📍 {{device.location}}</div>
+  <div class="device-purchase">📅 Data da compra: {{formatDateBR(device.purchase_date)}}</div>
+      <div class="device-actions">
+  <button (click)="onToggleStatus(device)">Mudar Status</button>
+  <button (click)="onEditDevice(device)">Editar</button>
+  <button (click)="onDeleteDevice(device)">Excluir</button>
+      </div>
+    </div> 
+  </div>
+</div>

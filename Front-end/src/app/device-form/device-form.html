@@ -1,0 +1,53 @@
+<div class="device-form-wrapper">
+	<div class="header-row">
+		<button class="back-btn" type="button" (click)="onCancel()">&larr; Voltar</button>
+		<h1>{{ isEditMode ? 'Editar Dispositivo' : 'Adicionar Dispositivo' }}</h1>
+	</div>
+	<p class="subtitle">{{ isEditMode ? 'Atualize as informações do dispositivo' : 'Cadastre um novo dispositivo' }}</p>
+	<form [formGroup]="deviceForm" (ngSubmit)="onSubmit()" novalidate class="device-form-card">
+		<h2 class="section-title">
+			<span class="icon">📱</span> Informações do Dispositivo
+		</h2>
+		<p class="section-desc">Preencha os dados abaixo para {{ isEditMode ? 'atualizar' : 'adicionar' }} o dispositivo.</p>
+		<div class="form-group" [ngClass]="{'has-error': name?.invalid && (name?.touched || name?.dirty)}">
+			<label for="name">Nome do Dispositivo *</label>
+			<input id="name" formControlName="name" type="text" [class.input-error]="name?.invalid && (name?.touched || name?.dirty)" />
+			<div class="error" *ngIf="name?.invalid && (name?.touched || name?.dirty)">
+				<small *ngIf="name?.errors?.['required']">O nome do dispositivo é obrigatório.</small>
+				<small *ngIf="name?.errors?.['minlength']">Mínimo de 3 caracteres.</small>
+			</div>
+		</div>
+		<div class="form-group" [ngClass]="{'has-error': location?.invalid && (location?.touched || location?.dirty)}">
+			<label for="location">Localização *</label>
+			<input id="location" formControlName="location" type="text" [class.input-error]="location?.invalid && (location?.touched || location?.dirty)" />
+			<div class="error" *ngIf="location?.invalid && (location?.touched || location?.dirty)">
+				<small *ngIf="location?.errors?.['required']">A localização é obrigatória.</small>
+			</div>
+		</div>
+		<div class="form-group" [ngClass]="{'has-error': purchase_date?.invalid && (purchase_date?.touched || purchase_date?.dirty)}">
+			<label for="purchase_date">Data de Compra *</label>
+			<input id="purchase_date" formControlName="purchase_date" type="date" [class.input-error]="purchase_date?.invalid && (purchase_date?.touched || purchase_date?.dirty)" />
+			<div class="error" *ngIf="purchase_date?.invalid && (purchase_date?.touched || purchase_date?.dirty)">
+				<small *ngIf="purchase_date?.errors?.['required']">A data de compra é obrigatória.</small>
+			</div>
+		</div>
+		<div class="form-group status-group" [ngClass]="{'has-error': in_use?.invalid && (in_use?.touched || in_use?.dirty)}">
+			<label class="status-label">Status do Dispositivo *</label>
+			<span class="status-desc">Este dispositivo está atualmente em uso?</span>
+			<div class="toggle-row">
+				<label class="switch">
+					<input type="checkbox" formControlName="in_use" [class.input-error]="in_use?.invalid && (in_use?.touched || in_use?.dirty)" />
+					<span class="slider"></span>
+				</label>
+				<span class="toggle-text">Em Uso</span>
+			</div>
+			<div class="error" *ngIf="in_use?.invalid && (in_use?.touched || in_use?.dirty)">
+				<small *ngIf="in_use?.errors?.['required']">O status do dispositivo é obrigatório.</small>
+			</div>
+		</div>
+		<div class="form-actions">
+			<button class="submit-btn" type="submit">Finalizar</button>
+			<button class="cancel-btn" type="button" (click)="onCancel()">Cancelar</button>
+		</div>
+	</form>
+</div>

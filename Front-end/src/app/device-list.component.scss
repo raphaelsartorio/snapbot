@@ -1,0 +1,122 @@
+.device-list-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 2rem 1rem;
+}
+h1 {
+  font-size: 2.2rem;
+  font-weight: bold;
+  margin-bottom: 0.2rem;
+}
+p {
+  color: #666;
+  margin-bottom: 2rem;
+}
+.filters {
+  background: #fff;
+  border-radius: 1rem;
+  padding: 1.5rem;
+  margin-bottom: 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  box-shadow: 0 2px 8px #0001;
+}
+.filter-group {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+}
+.add-device {
+  background: #8b5cf6;
+  color: #fff;
+  border: none;
+  border-radius: 0.5rem;
+  padding: 0.7rem 1.5rem;
+  font-weight: 600;
+  font-size: 1rem;
+  cursor: pointer;
+}
+.device-cards {
+  display: flex;
+  flex-wrap: wrap;
+}
+.device-card {
+  background: #fff;
+  border-radius: 1rem;
+  box-shadow: 0 2px 8px #0001;
+  padding: 1.5rem;
+  width: 350px;
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+}
+.device-header {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  font-size: 1.1rem;
+  font-weight: 600;
+}
+.device-icon {
+  font-size: 1.7rem;
+  color: #8b5cf6;
+}
+.device-status {
+  margin-left: auto;
+  padding: 0.2rem 0.8rem;
+  border-radius: 1rem;
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+.device-status.in-use {
+  background: #ede9fe;
+  color: #8b5cf6;
+}
+.device-status.available {
+  background: #e0fbe0;
+  color: #22c55e;
+}
+.device-location,
+.device-purchase {
+  color: #888;
+  font-size: 0.97rem;
+}
+.device-actions {
+  display: flex;
+  gap: 0.7rem;
+}
+.device-actions button {
+  background: #f3f4f6;
+  border: none;
+  border-radius: 0.4rem;
+  padding: 0.5rem 1rem;
+  font-size: 0.97rem;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+.device-actions button:hover {
+  background: #ede9fe;
+}
+.pagination {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 1rem;
+  margin-top: 2rem;
+}
+.pagination button {
+  background: #8b5cf6;
+  color: #fff;
+  border: none;
+  border-radius: 0.4rem;
+  padding: 0.5rem 1.2rem;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+.pagination button:disabled {
+  background: #e5e7eb;
+  color: #aaa;
+  cursor: not-allowed;
+}

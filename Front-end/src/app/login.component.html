@@ -1,0 +1,42 @@
+<div class="login-bg">
+  <div class="login-container">
+    <div class="login-logo">
+      <span class="login-logo-icon">
+        <svg width="56" height="56" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="24" cy="24" r="24" fill="#7C3AED"/>
+          <rect x="16" y="12" width="16" height="24" rx="4" fill="white"/>
+          <rect x="22" y="32" width="4" height="2" rx="1" fill="#7C3AED"/>
+        </svg>
+      </span>
+    </div>
+    <h1 class="login-title">DeviceManager</h1>
+    <form [formGroup]="loginForm" (ngSubmit)="onSubmit()" class="login-form">
+      <h2 class="login-form-title">
+        <span class="login-form-icon">&#128274;</span> Entrar
+      </h2>
+      <p class="login-form-desc">Informe suas credenciais para acessar seus dispositivos</p>
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>Usuário</mat-label>
+        <input matInput formControlName="login" placeholder="Digite seu usuário" />
+        <mat-error *ngIf="loginForm.get('login')?.hasError('required')">Obrigatório</mat-error>
+      </mat-form-field>
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>Senha</mat-label>
+        <input matInput type="password" formControlName="password" placeholder="Digite sua senha" />
+        <mat-error *ngIf="loginForm.get('password')?.hasError('required')">Obrigatório</mat-error>
+        <mat-error *ngIf="loginForm.get('password')?.hasError('minlength')">Mínimo 6 caracteres</mat-error>
+      </mat-form-field>
+      <button mat-raised-button color="primary" class="full-width login-btn" [disabled]="loading">
+        <mat-progress-spinner *ngIf="loading" diameter="20" mode="indeterminate"></mat-progress-spinner>
+        <span *ngIf="!loading">Entrar</span>
+      </button>
+      <div class="login-demo-credentials">
+        <span style="color:#7C3AED;font-weight:bold;">Para acessar, utilize:</span><br>
+        <span>Usuário: <b>admin</b></span><br>
+        <span>Senha: <b>password</b></span>
+      </div>
+      <div *ngIf="successMessage" class="success-message">{{ successMessage }}</div>
+      <div *ngIf="errorMessage" class="error-message">{{ errorMessage }}</div>
+    </form>
+  </div>
+</div>
